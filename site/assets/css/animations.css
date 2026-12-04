@@ -1,0 +1,17 @@
+.layer{animation:assemble .9s cubic-bezier(.2,.8,.2,1) both}
+.l2{animation-delay:.14s}.l3{animation-delay:.28s}.l4{animation-delay:.42s}
+.stack .tag{animation:fade .5s 1.1s both}
+.signal{stroke-dasharray:6 150;animation:signal 3.6s 1.4s linear infinite;opacity:0;stroke-linecap:round}
+@keyframes assemble{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes signal{0%{stroke-dashoffset:156;opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+.final::before{animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-70px,50px) rotate(16deg)}}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s,transform .55s}
+.reveal.in{opacity:1;transform:none}
+.panel:not([hidden]){animation:fade .3s}
+.btn[aria-busy=true]{opacity:.7;cursor:wait}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
