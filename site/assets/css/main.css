@@ -540,3 +540,17 @@ h1 .soft,.hero h1 .soft{background:linear-gradient(95deg,var(--emerald) 10%,var(
 @media (min-width:1180px){.nav{height:auto;padding-top:0}}
 
 .logo,.burger{position:relative;z-index:60}
+
+/* Studio INDPNS logo */
+.logo{gap:12px}
+.logo svg{width:38px;height:38px;flex:none;filter:drop-shadow(0 8px 14px rgba(19,168,137,.35))}
+.logo b{font-size:1.2rem;font-weight:760;letter-spacing:-.02em}
+.logo span{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:650;color:var(--teal);align-self:flex-end;margin-bottom:3px}
+.sec-dark .logo span,.footer .logo span{color:var(--turq)}
+.logo div{display:flex;align-items:baseline;gap:8px}
+
+.logo span{align-self:auto;margin-bottom:0}
+
+/* Logo v3 */
+.logo img{width:42px;height:42px;flex:none;display:block;filter:drop-shadow(0 10px 16px rgba(10,31,39,.28))}
+.logo b{font-size:1.25rem}
