@@ -492,3 +492,24 @@ h1 .soft,.hero h1 .soft{background:linear-gradient(95deg,var(--emerald) 10%,var(
 .t-dark .stage{padding:22px}
 
 @media (max-width:480px){.mk-ledger{padding:14px 12px}.mk-card th,.mk-card td{padding-inline:3px}.mk-card td{font-size:.86rem}}
+
+/* Ecosystem at a glance */
+.eco{background:linear-gradient(180deg,var(--ivory),#fff)}
+.eco-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.eco-card{position:relative;overflow:hidden;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-xl,28px);padding:26px;box-shadow:0 30px 60px -46px rgba(16,43,53,.5);transition:transform .3s,box-shadow .3s,border-color .3s}
+.eco-card::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--grad-mix)}
+.eco-card:hover{transform:translateY(-6px);border-color:#9ED9CB;box-shadow:var(--shadow-green)}
+.eco-card:nth-child(even):hover{border-color:var(--coral-3);box-shadow:var(--shadow-coral)}
+.eco-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.eco-logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-weight:750;font-size:1.3rem;color:#fff;background:linear-gradient(135deg,var(--emerald),var(--turq))}
+.eco-card:nth-child(even) .eco-logo{background:linear-gradient(135deg,var(--coral),var(--coral-2))}
+.eco-card h3{font-size:1.5rem;letter-spacing:-.03em;margin-bottom:10px}
+.eco-card p{font-size:.97rem;line-height:1.55;margin-bottom:22px}
+.eco-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--line)}
+.eco-dom{font:500 .84rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--teal);background:var(--mint);border-radius:99px;padding:7px 12px;text-decoration:none}
+.eco-dom:hover{background:var(--peach);color:var(--coral-ink)}
+.chip.warm{background:#FFE9DF;color:#B3501F}
+@media (min-width:760px){.eco-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}}
+@media (min-width:1180px){.eco-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+
+.eco-foot{flex-direction:column;align-items:flex-start;gap:14px}
