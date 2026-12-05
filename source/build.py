@@ -38,7 +38,7 @@ ICONS = {
  "globe":'<circle cx="14" cy="14" r="11"/><path d="M3 14h22M14 3c-7 7-7 15 0 22 7-7 7-15 0-22"/>',
 }
 def icon(n): return f'<svg class="ico" viewBox="0 0 28 28" aria-hidden="true">{ICONS[n]}</svg>'
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#13A889" d="M16 2 30 9 16 16 2 9z"/><path fill="#21C7B7" d="m2 14.500 4-2 10 5 10-5 4 2-14 7z"/><path fill="#FF6B4A" d="m2 21 4-2 10 5 10-5 4 2-14 7z"/></svg>'
+LOGO = '<img src="/assets/icons/logo-mark.svg" alt="" width="40" height="40">'
 
 # ---------- shared strings ----------
 START = ("Start a project","Démarrer un projet","Iniciar un proyecto")
