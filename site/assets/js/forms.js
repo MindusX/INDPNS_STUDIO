@@ -5,7 +5,42 @@
   var cfg = window.STUDIO_CONFIG || {}, t = window.studioT;
   var status = document.getElementById("form-status"), button = form.querySelector("[type=submit]");
   var wa = String(cfg.whatsapp || "").replace(/\D/g, "");
-  var endpoint = /^https:\/\//.test(cfg.formEndpoint || "") ? cfg.formEndpoint : "";
+  /* Sending goes to the mail backend (Mindus Forge). Localhost is accepted only for local testing. */
+  var endpoint = /^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:\/])/.test(cfg.formEndpoint || "") ? cfg.formEndpoint : "";
+  var api = ""; try { api = endpoint ? new URL(endpoint).origin : ""; } catch (err) { api = ""; }
+  var awake = false;
+  /* The backend can be idle: wake it up as soon as the page opens so that sending is instant later. */
+  function wake() { if (!api || awake) return; awake = true; try { fetch(api + "/api/forms/ping", { mode: "cors", cache: "no-store" }).catch(function () {}); } catch (err) { /* ignore */ } }
+  wake();
+  form.addEventListener("focusin", function () { awake = false; wake(); }, { once: true });
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function payload() {
+    var o = {};
+    ["name", "email", "country", "phone", "method_pref", "service", "budget", "timeline", "description"].forEach(function (n) {
+      var el = form.elements[n];
+      o[n] = el.tagName === "SELECT" && el.selectedOptions.length ? el.selectedOptions[0].textContent.trim() : el.value.trim();
+    });
+    o.consent = form.consent.checked; o.website = ""; o.lang = (document.documentElement.lang || "en").slice(0, 2); o.page = location.pathname;
+    return o;
+  }
+  /* One automatic retry on network errors and 5xx (backend waking up). 4xx answers are final. */
+  function send(body, retry) {
+    var ctl = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 25000);
+    return fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        clearTimeout(timer);
+        if (r.ok) return;
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (r.status >= 500 && retry) return wait(3500).then(function () { return send(body, false); });
+          var e = new Error(String(r.status)); e.status = r.status; e.fields = d && d.fields; throw e;
+        });
+      }, function (err) {
+        clearTimeout(timer);
+        if (retry) return wait(3500).then(function () { return send(body, false); });
+        throw err;
+      });
+  }
 
   var wanted = new URLSearchParams(location.search).get("service");
   if (wanted && form.service.querySelector('option[value="' + CSS.escape(wanted) + '"]')) form.service.value = wanted;
@@ -66,6 +101,22 @@
     }).join("\n");
   }
   function show(s) { state = s; render(); status.focus(); }
+  /* The backend validates again: show its complaints on the matching fields. */
+  function serverErrors(names) {
+    var first = null;
+    names.forEach(function (n) {
+      var f = form.elements[n];
+      if (!f || !f.id) return;
+      if (check(f)) {
+        var out = document.getElementById(f.id + "-err");
+        if (out) { out.dataset.key = "msg.required"; out.textContent = t("msg.required"); }
+        f.setAttribute("aria-invalid", "true");
+      }
+      if (!first) first = f;
+    });
+    show({ key: "msg.fix", bad: true });
+    if (first) first.focus();
+  }
   document.addEventListener("studio:lang", render);
 
   form.addEventListener("submit", function (e) {
@@ -76,10 +127,13 @@
     var text = summary();
     if (endpoint) {
       button.disabled = true; button.setAttribute("aria-busy", "true");
-      var data = new FormData(form); data.delete("website");
-      fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); show({ key: "msg.sent" }); })
-        .catch(function () { show({ key: "msg.failed", bad: true, text: text }); })
+      show({ key: "msg.sending" });
+      send(payload(), true)
+        .then(function () { form.reset(); show({ key: "msg.sent" }); })
+        .catch(function (err) {
+          if (err && err.status === 400 && err.fields && err.fields.length) { serverErrors(err.fields); return; }
+          show({ key: err && err.status === 429 ? "msg.rate" : "msg.failed", bad: true, text: text });
+        })
         .then(function () { button.disabled = false; button.removeAttribute("aria-busy"); });
     } else if (cfg.email) {
       show({ key: "msg.mailto", text: text });

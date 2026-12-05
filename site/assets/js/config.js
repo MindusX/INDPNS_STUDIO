@@ -2,8 +2,8 @@
 window.STUDIO_CONFIG = {
   email: "",            // e.g. the inbox that receives project requests
   whatsapp: "",         // international format, digits only, e.g. country code + number
-  formEndpoint: "",     // optional: public form URL, e.g. https://formspree.io/f/xxxxxxx
-  formProvider: "",     // name of that provider, shown in the privacy policy
+  formEndpoint: "https://forge.indpns.com/api/forms/studio/contact", // mail backend (Mindus Forge): requests are e-mailed to the studio
+  formProvider: "Mindus Forge (INDPNS)", // processor named in the privacy policy
   social: { github: "", linkedin: "", x: "", facebook: "" },
   legal: {
     entity: "",         // legal name of the publisher
