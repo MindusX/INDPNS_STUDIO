@@ -513,3 +513,30 @@ h1 .soft,.hero h1 .soft{background:linear-gradient(95deg,var(--emerald) 10%,var(
 @media (min-width:1180px){.eco-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
 
 .eco-foot{flex-direction:column;align-items:flex-start;gap:14px}
+
+/* Ecosystem: browser previews (as on the live site) */
+.eco-shots{background:var(--mint)}
+.eco-shots .head{margin-bottom:clamp(28px,4vw,48px)}
+.eco-list{display:grid;grid-template-columns:minmax(0,1fr);gap:46px 28px}
+.eco-item{min-width:0}
+.eco-item .browser{width:100%;border-radius:22px;border:1px solid #C7DCD5;background:#F4F7F6;box-shadow:0 34px 60px -40px rgba(16,43,53,.5);transition:transform .3s,box-shadow .3s}
+.eco-item:hover .browser{transform:translateY(-5px);box-shadow:0 40px 64px -34px rgba(19,168,137,.55)}
+.eco-item .chrome{padding:16px 20px;background:#EEF3F1;border-bottom:1px solid #D7E4DF}
+.eco-item .chrome i{width:11px;height:11px}
+.eco-item .chrome span{font-size:.9rem;padding:2px 22px}
+.eco-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);font-weight:620;letter-spacing:-.015em;color:var(--ink-em);text-decoration:none}
+.eco-link::after{content:"\203A";font-size:1.3em;line-height:1;transition:transform .2s}
+.eco-link:hover{color:var(--coral-deep)}.eco-link:hover::after{transform:translateX(5px)}
+@media (min-width:900px){.eco-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Header scrolls with the page (no fixed bar), like pay.indpns.com */
+.header{position:relative;z-index:60;background:transparent;backdrop-filter:none;border-bottom:0;box-shadow:none}
+.header::after{display:none}
+.hero{margin-top:-72px;padding-top:calc(72px + clamp(34px,6vw,88px))}
+.page-hero{margin-top:-72px;padding-top:calc(72px + 26px)}
+.burger{background:#fff}
+.nav{top:0;height:100dvh;padding-top:96px;z-index:55}
+.jump{top:0}
+@media (min-width:1180px){.nav{height:auto;padding-top:0}}
+
+.logo,.burger{position:relative;z-index:60}
