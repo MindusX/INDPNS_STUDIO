@@ -563,3 +563,120 @@ h1 .soft,.hero h1 .soft{background:linear-gradient(95deg,var(--emerald) 10%,var(
 .footer .social-links a:focus-visible{outline:2px solid var(--turq,#2dd4bf);outline-offset:3px}
 .footer .social-links svg{width:18px;height:18px;display:block}
 @media (prefers-reduced-motion:reduce){.footer .social-links a{transition:none}.footer .social-links a:hover{transform:none}}
+
+/* =====================================================================
+   PREMIUM LAYER (hybride haut de gamme) : en-tête et héros sombres façon Forge,
+   corps clair, cartes en verre/relief, animations au scroll. Ne touche ni au HTML ni aux traductions.
+   Pour revenir à l'ancien style : supprimer tout ce bloc, jusqu'à la fin du fichier.
+   ===================================================================== */
+:root{--ink-0:#061820;--ink-1:#0A2430;--ink-2:#0E3340;--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.14);--ring:0 0 0 1px rgba(19,168,137,.18);--shadow-lift:0 30px 60px -30px rgba(10,36,48,.45),0 2px 0 rgba(255,255,255,.7) inset}
+::selection{background:#13A889;color:#fff}
+html{scrollbar-color:#13A889 var(--ink-0)}
+
+/* ---------- En-tête : verre sombre ---------- */
+.header{background:rgba(6,24,32,.78);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid rgba(255,255,255,.08)}
+.header::after{height:2px;opacity:.9}
+.logo{color:#fff}
+.logo span{color:#6FE0D2;letter-spacing:.14em;font-size:.78em;font-weight:600}
+.burger{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.burger i{background:#fff}
+.nav{background:var(--ink-0)}
+.nav>ul>li{border-bottom-color:rgba(255,255,255,.1)}
+.nav a.nl{color:#D6E7E6}
+.nav a.nl:hover{color:#fff}
+.nav a[aria-current=page]{color:#6FE0D2}
+.dropdown a{color:#B9CFD0}
+.lang button{color:#B9CFD0}
+.lang button[aria-pressed=true]{background:rgba(111,224,210,.16);color:#fff;border-color:rgba(111,224,210,.4)}
+@media (min-width:1180px){
+ .nav a.nl{position:relative}
+ .nav a.nl::after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:2px;border-radius:2px;background:var(--grad-mix);transform:scaleX(0);transform-origin:left;transition:transform .28s}
+ .nav a.nl:hover::after,.nav a[aria-current=page]::after{transform:scaleX(1)}
+ .sub-toggle{color:#B9CFD0}
+ .dropdown{background:rgba(10,36,48,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+ .dropdown a:hover{color:#fff}
+}
+
+/* ---------- Boutons ---------- */
+.btn{position:relative;overflow:hidden;letter-spacing:-.005em}
+.btn-primary{box-shadow:0 14px 30px -14px rgba(228,73,43,.85),0 0 0 1px rgba(255,255,255,.18) inset}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.btn:hover::before{transform:translateX(120%)}
+.btn-line{background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.hero .btn-line,.page-hero .btn-line{color:#fff;border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.06)}
+.hero .btn-line:hover,.page-hero .btn-line:hover{background:rgba(255,255,255,.14);border-color:#6FE0D2;color:#fff}
+
+/* ---------- Héros sombre ---------- */
+.hero,.page-hero{background:
+  radial-gradient(900px 520px at 8% -10%,rgba(19,168,137,.38),transparent 62%),
+  radial-gradient(760px 520px at 92% 8%,rgba(255,107,74,.30),transparent 60%),
+  radial-gradient(700px 420px at 55% 120%,rgba(33,199,183,.22),transparent 60%),
+  linear-gradient(180deg,var(--ink-0),var(--ink-1));color:#B9CFD0}
+.hero::before,.page-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 75% at 50% 35%,#000 25%,transparent 78%);mask-image:radial-gradient(ellipse 80% 75% at 50% 35%,#000 25%,transparent 78%)}
+.hero::after{background:none;clip-path:none;opacity:1;width:auto;inset:0;background:radial-gradient(420px 300px at 76% 46%,rgba(111,224,210,.20),transparent 70%)}
+.page-hero::after{opacity:.32}
+.hero h1,.page-hero h1{color:#fff}
+.hero h1 .soft,.page-hero h1 .soft,.sec-dark h2 .soft{background:linear-gradient(100deg,#6FE0D2 0%,#21C7B7 30%,#FFB7A3 70%,#FF8E6E 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.hero .lead,.page-hero .lead,.page-hero p{color:#B9CFD0}
+.crumbs,.crumbs a{color:#8FB1B3}
+.crumbs a:hover{color:#fff}
+.crumbs li:last-child{color:#fff}
+.hero svg{filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 0 40px rgba(33,199,183,.25))}
+.hero .wrap>div:last-child{position:relative}
+.hero .wrap>div:last-child::before{content:"";position:absolute;inset:6% 4%;border-radius:28px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02));border:1px solid var(--glass-line);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.hero .wrap>div:last-child svg{position:relative}
+.hero svg text{fill:#CFE4E2}
+
+/* ---------- Bandeau de faits : verre qui chevauche le héros ---------- */
+.facts{background:transparent;border:0;position:relative;z-index:2;margin-top:-44px}
+.facts ul{background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:var(--shadow-lift);padding:8px 26px}
+.facts li{padding:22px 0}
+
+/* ---------- Sections ---------- */
+.sec-mint{background:linear-gradient(180deg,#EAF8F3,#F4FBF8 60%,var(--ivory))}
+.sec h2{letter-spacing:-.035em}
+.sec h2 .soft{background:linear-gradient(100deg,#0E8F77,#21C7B7 55%,#FF8E6E);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.sec-dark{background:radial-gradient(800px 420px at 90% 0%,rgba(19,168,137,.28),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(255,107,74,.18),transparent 60%),linear-gradient(180deg,var(--ink-1),var(--ink-0))}
+.sec-dark::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 70% at 50% 40%,#000 20%,transparent 75%)}
+.sec-dark>.wrap{position:relative}
+
+/* ---------- Cartes : relief, bord lumineux au survol ---------- */
+.panel,.service,.plan,.step,.qa,.proof,.eco-item,.pitch{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.panel,.plan,.proof,.qa{border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -28px rgba(10,36,48,.35)}
+.panel:hover,.plan:hover,.proof:hover{transform:translateY(-6px);border-color:rgba(19,168,137,.55);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 34px 60px -30px rgba(10,36,48,.5),0 0 0 4px rgba(19,168,137,.08)}
+.sec-dark .panel,.sec-dark .plan,.sec-dark .proof,.sec-dark .pitch{background:var(--glass);border-color:var(--glass-line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:none}
+.sec-dark .panel:hover,.sec-dark .plan:hover,.sec-dark .proof:hover{border-color:rgba(111,224,210,.6);box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 0 4px rgba(111,224,210,.08)}
+.ico{transition:transform .35s}
+.panel:hover .ico,.service:hover .ico{transform:scale(1.12) rotate(-4deg)}
+
+/* ---------- Fenêtres navigateur (captures produits) ---------- */
+.browser{border-radius:16px;border-color:rgba(10,36,48,.16);box-shadow:0 50px 80px -40px rgba(0,22,30,.7),0 0 0 1px rgba(255,255,255,.4) inset;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.eco-item:hover .browser,.pane .browser:hover{transform:translateY(-8px) scale(1.012);box-shadow:0 70px 90px -40px rgba(0,22,30,.8),0 0 0 6px rgba(19,168,137,.10)}
+.eco-link{font-weight:650;transition:letter-spacing .25s,color .25s}
+.eco-link:hover{letter-spacing:.01em}
+
+/* ---------- Onglets produits ---------- */
+.tabs button{transition:background .25s,border-color .25s,transform .25s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button b{color:#fff}.tabs button span{color:#9FC4C2}
+.tabs button[aria-selected=true] b{color:#fff}.tabs button[aria-selected=true] span{color:#DDF2EE}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,rgba(19,168,137,.30),rgba(33,199,183,.12));border-color:rgba(111,224,210,.7);box-shadow:0 18px 40px -22px rgba(33,199,183,.7)}
+
+/* ---------- Apparition au défilement (si le navigateur le gère) ---------- */
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){
+  .sec .head,.panel,.plan,.service,.proof,.eco-item,.step,.qa,.facts ul{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  @keyframes rv{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:none}}
+ }
+}
+@media (prefers-reduced-motion:no-preference){
+ .hero h1,.hero .lead,.hero .actions,.page-hero h1,.page-hero .lead{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+ .hero .lead,.page-hero .lead{animation-delay:.12s}.hero .actions{animation-delay:.24s}
+ .hero svg{animation:float 7s ease-in-out infinite}
+ @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+ @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+}
+@media (prefers-reduced-motion:reduce){.btn::before{display:none}.panel:hover,.plan:hover,.proof:hover,.eco-item:hover .browser{transform:none}}
+
+/* ---------- Pied de page ---------- */
+.footer{background:radial-gradient(700px 300px at 85% 0%,rgba(19,168,137,.20),transparent 60%),linear-gradient(180deg,var(--ink-1),var(--ink-0))}
