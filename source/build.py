@@ -78,17 +78,8 @@ def header(cur):
 </div></header>'''
 
 def footer():
-    def col(title, slugs):
-        return "<div>" + el("h2", title) + "<ul>" + "".join("<li>" + el("a", LABEL[s], f'href="/{s}"') + "</li>" for s in slugs) + "</ul></div>"
-    social = "".join(f'<li hidden><a data-social="{k}" rel="noopener" target="_blank">{n}</a></li>' for k,n in (("github","GitHub"),("linkedin","LinkedIn"),("x","X"),("facebook","Facebook")))
-    return f'''<footer class="footer"><div class="wrap"><div class="cols">
-<div><a class="logo" href="/">{LOGO}<div><b>Studio</b> <span>INDPNS</span></div></a>{el("p",TAGLINE)}
-<ul><li>{el("a",QUOTE,'href="/contact"')}</li><li><a hidden data-email="show">Email</a></li><li><a hidden data-whatsapp rel="noopener" target="_blank">WhatsApp</a></li></ul>
-<ul data-social-group hidden>{social}</ul></div>
-{col(("Studio","Studio","Estudio"),["services","solutions","portfolio","process","pricing"])}
-{col(("Company","Entreprise","Empresa"),["about","resources","faq","contact"])}
-{col(("Legal","Informations légales","Legal"),["privacy","legal","terms"])}
-</div><div class="legal-line"><span>© <span data-year>2026</span> Studio INDPNS</span><a href="https://indpns.com/" rel="noopener">indpns.com</a></div></div></footer>'''
+    # Footer unique : son contenu vit dans static/assets/js/footer.js (injecte par toutes les pages)
+    return '<div id="site-footer"></div>'
 
 def final_cta(title=("Have a project in mind?","Un projet en tête ?","¿Tiene un proyecto en mente?"),
               text=("Tell us what you want to build or improve. We will review it and reply with questions or a proposed next step.",
@@ -110,7 +101,7 @@ def write(path, title, desc, body, cur="", scripts=(), ld=(), noindex=False):
     url = BASE + ("/" if path == "index" else "/" + path)
     full = tuple((x + " | Studio INDPNS") if path != "index" else x for x in title)
     lds = "".join(f'<script type="application/ld+json">{json.dumps(d, ensure_ascii=False)}</script>' for d in ld)
-    js = "".join(f'<script src="/assets/js/{n}.js" defer></script>' for n in ("config","translations","main","navigation","interactions",*scripts))
+    js = "".join(f'<script src="/assets/js/{n}.js" defer></script>' for n in ("config","footer","translations","main","navigation","interactions",*scripts))
     robots = '<meta name="robots" content="noindex">' if noindex else f'<link rel="canonical" href="{url}">'
     doc = f'''<!doctype html>
 <html lang="en">

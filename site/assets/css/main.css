@@ -554,3 +554,12 @@ h1 .soft,.hero h1 .soft{background:linear-gradient(95deg,var(--emerald) 10%,var(
 /* Logo v3 */
 .logo img{width:42px;height:42px;flex:none;display:block;filter:drop-shadow(0 10px 16px rgba(10,31,39,.28))}
 .logo b{font-size:1.25rem}
+
+/* Social links (footer) */
+.footer .social-links{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding:0;list-style:none}
+.footer .social-links li{margin:0;padding:0;list-style:none}
+.footer .social-links a{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(207,228,226,.22);background:rgba(255,255,255,.05);color:#CFE4E2;text-decoration:none;transition:color .15s,border-color .15s,background .15s,transform .15s}
+.footer .social-links a:hover{color:#fff;border-color:var(--turq,#2dd4bf);background:rgba(255,255,255,.1);transform:translateY(-2px);text-decoration:none}
+.footer .social-links a:focus-visible{outline:2px solid var(--turq,#2dd4bf);outline-offset:3px}
+.footer .social-links svg{width:18px;height:18px;display:block}
+@media (prefers-reduced-motion:reduce){.footer .social-links a{transition:none}.footer .social-links a:hover{transform:none}}
